@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jajanan Mang Kevin - Jajanan Legend Indramayu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blue: #3498db; 
+            --dark-blue: #2c3e50; 
+            --light-blue: #ecf0f1; 
+            --danger: #e74c3c;
+            --text-color: #34495e; 
+        }
+
+        body { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; background: var(--light-blue); scroll-behavior: smooth; color: var(--text-color); }
+
+        .hero {
+            height: 100vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1470&auto=format&fit=crop'); 
+            background-size: cover; background-position: center;
+            color: white; text-align: center; padding: 20px;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif; font-size: 3.2rem; margin: 0;
+            color: var(--blue); letter-spacing: 4px; line-height: 1.1; text-transform: uppercase;
+        }
+        .blue-divider { width: 40px; height: 1px; background: var(--blue); margin: 25px auto; }
+        .hero p {
+            font-size: 0.85rem; margin-bottom: 45px; font-weight: 300;
+            letter-spacing: 3px; opacity: 0.9; text-transform: uppercase;
+        }
+
+        .btn-container { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; max-width: 320px; }
+        .btn-blue-outline {
+            width: 100%; background: transparent; color: var(--blue); padding: 14px 0;
+            text-decoration: none; border: 1px solid rgba(52, 152, 219, 0.5);
+            font-weight: 400; transition: all 0.4s ease; text-transform: uppercase;
+            font-size: 0.75rem; cursor: pointer; text-align: center; letter-spacing: 3px;
+        }
+        .btn-blue-outline:hover { background: rgba(52, 152, 219, 0.1); border-color: var(--blue); }
+
+        .btn-luxury-blue {
+            width: 100%; padding: 16px 0; text-decoration: none; text-transform: uppercase;
+            font-weight: 700; font-size: 0.8rem; letter-spacing: 3px; color: #fff;
+            cursor: pointer; text-align: center; border-radius: 2px; border: none;
+            background: linear-gradient(135deg, #a7d9f7 0%, #7abde5 25%, #3498db 50%, #7abde5 75%, #a7d9f7 100%);
+            background-size: 200% auto; box-shadow: 0 4px 15px rgba(0,0,0,0.4); transition: 0.5s;
+        }
+        .btn-luxury-blue:hover { background-position: right center; transform: translatey(-2px); }
+
+        .menu-preview { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 50px 20px; background: var(--dark-blue); }
+        .menu-item { position: relative; width: 300px; height: 400px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .menu-item img { width: 100%; height: 100%; object-fit: cover; transition: 1.5s ease; }
+        .menu-item:hover img { transform: scale(1.1); }
+        .menu-label { position: absolute; bottom: 20px; left: 20px; color: white; z-index: 2; }
+
+        .day-section { min-height: 100vh; padding: 80px 20px; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; }
+        .day-card { background: white; width: 100%; max-width: 450px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.05); text-align: center; border: 1px solid #eee; }
+        .img-lapak { width: 100%; height: 250px; object-fit: cover; }
+        .day-content { padding: 40px; }
+        .status-badge { display: inline-block; padding: 6px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 15px; }
+        .online { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .offline { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .btn-maps { display: block; background: var(--dark-blue); color: white; padding: 18px; text-decoration: none; font-weight: 600; margin-bottom: 10px; }
+        .btn-wa { display: block; background: var(--blue); color: white; padding: 18px; text-decoration: none; font-weight: 600; }
+        .luxury-bg { background: var(--dark-blue) !important; color: white !important; }
+        .luxury-bg .day-card { background: #1a1a1a; border: 1px solid #333; }
+        .nav-next { margin-top: 30px; color: #aaa; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; }
+
+        .attention-box { margin-top: 25px; padding-top: 15px; border-top: 1px dashed #ddd; text-align: center; }
+        .attention-title { color: var(--danger); font-weight: bold; text-transform: uppercase; font-size: 0.9rem; display: block; margin-bottom: 5px; }
+        .attention-text { font-size: 0.85rem; color: #666; line-height: 1.4; margin: 0; }
+        .luxury-bg .attention-text { color: #bbb; }
+
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px);
+            display: none; justify-content: center; align-items: center; z-index: 9999;
+            opacity: 0; transition: opacity 0.4s ease;
+        }
+        .modal-content {
+            background: var(--dark-blue); border: 1px solid var(--blue); width: 90%; max-width: 400px;
+            padding: 40px 20px; text-align: center; box-shadow: 0 0 30px rgba(52, 152, 219, 0.2);
+            transform: translatey(20px); transition: transform 0.4s ease;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-overlay.active .modal-content { transform: translatey(0); }
+        .modal-header { display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 25px; }
+        .blue-line { height: 1px; width: 30px; background: var(--blue); }
+        .modal-body { color: #fff; }
+        .details-box { border-top: 1px solid rgba(52, 152, 219, 0.2); border-bottom: 1px solid rgba(52, 152, 219, 0.2); padding: 20px 0; margin: 20px 0; font-size: 0.85rem; color: #ccc; line-height: 1.8; }
+        .btn-modal-close { background: var(--blue); color: #000; border: none; padding: 12px 40px; font-weight: 700; cursor: pointer; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+    <div id="home" class="hero">
+        <h1>jajanan <br>mang kevin</h1>
+        <div class="blue-divider"></div>
+        <p>jajanan legend indramayu sejak tahun 2005</p>
+        <div class="btn-container">
+            <a href="#history" class="btn-blue-outline">story</a>
+            <a href="#senin" class="btn-blue-outline">tempat & hari buka</a>
+            <button onclick="ceklokasiotomatis()" class="btn-luxury-blue">cek lokasi jualan hari ini</button>
+        </div>
+    </div>
+
+    <section id="history" style="padding: 100px 20px; text-align: center; background: white;">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem;">mahakarya dari sebuah kegagalan</h2>
+            <div class="blue-divider" style="background:var(--blue)"></div>
+            <p style="line-height: 1.8; color: #555; text-align: justify;">di balik renyah dan gurihnya jajanan mang kevin yang kita kenal sekarang, tersimpan sebuah rahasia yang terkubur sejak tahun 2005. saat itu, mang kevin tidak memulai perjalanannya dengan tepuk tangan, melainkan dengan sunyinya dapur di sudut indramayu dan aroma adonan yang gagal. mimpi mang kevin sederhana: menciptakan jajanan dengan tekstur sempurna yang tidak hanya enak, tapi juga berkesan. konsistensi dan doa tidak akan pernah mengkhianati hasil. terimakasih untuk dukungan kalian para pelanggan jajanan mang kevin yang sudah selalu setia menemani.</p>
+        </div>
+    </section>
+
+    <section class="menu-preview">
+        <div class="menu-item">
+            <img src="https://images.unsplash.com/photo-1563379091339-03b21bc4a4f8?q=80&w=300&h=400&fit=crop" alt="jajanan kering">
+            <div class="menu-label"><h3>jajanan kering</h3></div>
+        </div>
+        <div class="menu-item">
+            <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?q=80&w=300&h=400&fit=crop" alt="jajanan kuah">
+            <div class="menu-label"><h3>jajanan kuah</h3></div>
+        </div>
+    </section>
+    <div id="senin" class="day-section">
+        <div class="day-card">
+            <img class="img-lapak" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=450&h=250&fit=crop">
+            <div class="day-content">
+                <div id="status-senin" class="status-badge badge-status">memuat...</div>
+                <h2>senin malam selasa</h2>
+                <h3>paoman</h3>
+                <span style="display:block; margin-bottom:15px;">15:00 - 22:00 wib</span>
+                <a href="https://goo.gl/maps/xmn8cxckfukddesm6" class="btn-maps" target="_blank">cek lokasi</a>
+                <a href="https://wa.me/6287843244480" class="btn-wa">whatsapp</a>
+            </div>
+        </div>
+        <a href="#selasa" class="nav-next">hari berikutnya ↓</a>
+    </div>
+
+    <div id="selasa" class="day-section luxury-bg">
+        <div class="day-card">
+            <img class="img-lapak" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=450&h=250&fit=crop">
+            <div class="day-content">
+                <div id="status-selasa" class="status-badge badge-status">memuat...</div>
+                <h2>selasa malam rabu</h2>
+                <h3>bunderan kijang</h3>
+                <span style="display:block; margin-bottom:15px;">15:00 - 22:00 wib</span>
+                <a href="https://goo.gl/maps/dlg3zc87glod5uug8" class="btn-maps" target="_blank">cek lokasi</a>
+                <a href="https://wa.me/6287843244480" class="btn-wa">whatsapp</a>
+            </div>
+        </div>
+        <a href="#rabu" class="nav-next">hari berikutnya ↓</a>
+    </div>
+
+    <div id="rabu" class="day-section">
+        <div class="day-card">
+            <div class="day-content">
+                <h2>rabu malam kamis</h2>
+                <h3 style="color:red;">closed (day off)</h3>
+            </div>
+        </div>
+        <a href="#kamis" class="nav-next">hari berikutnya ↓</a>
+    </div>
+
+    <div id="kamis" class="day-section luxury-bg">
+        <div class="day-card">
+            <img class="img-lapak" src="https://images.unsplash.com/photo-1541167760496-162955ed8a9f?q=80&w=450&h=250&fit=crop">
+            <div class="day-content">
+                <div id="status-kamis" class="status-badge badge-status">memuat...</div>
+                <h2>kamis malam jum'at</h2>
+                <h3>karangsong</h3>
+                <span style="display:block; margin-bottom:15px;">15:00 - 22:00 wib</span>
+                <a href="https://goo.gl/maps/it3jtfowx7wuzvju7" class="btn-maps" target="_blank">cek lokasi</a>
+                <a href="https://wa.me/6287843244480" class="btn-wa">whatsapp</a>
+            </div>
+        </div>
+        <a href="#jumat" class="nav-next">hari berikutnya ↓</a>
+    </div>
+
+    <div id="jumat" class="day-section">
+        <div class="day-card">
+            <img class="img-lapak" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=450&h=250&fit=crop">
+            <div class="day-content">
+                <div id="status-jumat" class="status-badge badge-status">memuat...</div>
+                <h2>jum'at malam sabtu</h2>
+                <h3>sindang</h3>
+                <span style="display:block; margin-bottom:15px;">15:00 - 22:00 wib</span>
+                <a href="https://goo.gl/maps/aqjifzmubnhetusv9" class="btn-maps" target="_blank">cek lokasi</a>
+                <a href="https://wa.me/6287843244480" class="btn-wa">whatsapp</a>
+            </div>
+        </div>
+        <a href="#sabtu" class="nav-next">hari berikutnya ↓</a>
+    </div>
+
+    <div id="sabtu" class="day-section luxury-bg">
+        <div class="day-card">
+            <img class="img-lapak" src="https://images.unsplash.com/photo-1493770348161-369560ae357d?q=80&w=450&h=250&fit=crop">
+            <div class="day-content">
+                <div id="status-sabtu" class="status-badge badge-status">memuat...</div>
+                <h2>sabtu malam minggu</h2>
+                <h3>cfn alun-alun</h3>
+                <span style="display:block; margin-bottom:15px;">16:00 - 23:00 wib</span>
+                <a href="https://goo.gl/maps/q3pcyetnbkomuspq9" class="btn-maps" target="_blank">cek lokasi</a>
+                <a href="https://wa.me/6287843244480" class="btn-wa">whatsapp</a>
+            </div>
+        </div>
+        <a href="#minggu-pagi" class="nav-next">hari berikutnya ↓</a>
+    </div>
+
+    <div id="minggu-pagi" class="day-section">
+        <div class="day-card">
+            <img class="img-lapak" src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?q=80&w=450&h=250&fit=crop">
+            <div class="day-content">
+                <div id="status-minggu-pagi" class="status-badge badge-status">memuat...</div>
+                <h2>minggu pagi</h2>
+                <h3>kulcim alun-alun</h3>
+                <span style="display:block; margin-bottom:15px;">06:00 - 12:00 wib</span>
+                <a href="https://goo.gl/maps/i6bwhbjsjydm9zdp7" class="btn-maps" target="_blank">cek lokasi</a>
+                <a href="https://wa.me/6287843244480" class="btn-wa">whatsapp</a>
+            </div>
+        </div>
+        <a href="#minggu-malam" class="nav-next">hari berikutnya ↓</a>
+    </div>
+
+    <div id="minggu-malam" class="day-section luxury-bg">
+        <div class="day-card">
+            <img class="img-lapak" src="https://images.unsplash.com/photo-1473093226795-af9932fe5856?q=80&w=450&h=250&fit=crop">
+            <div class="day-content">
+                <div id="status-minggu-malam" class="status-badge badge-status">memuat...</div>
+                <h2>minggu malam senin</h2>
+                <h3>sukadedel</h3>
+                <span style="display:block; margin-bottom:15px;">15:00 - 22:00 wib</span>
+                <a href="https://goo.gl/maps/t7hcork2q3jg4pjr8" class="btn-maps" target="_blank">cek lokasi</a>
+                <a href="https://wa.me/6287843244480" class="btn-wa">whatsapp</a>
+            </div>
+        </div>
+        <a href="#home" class="nav-next">ke atas ↑</a>
+    </div>
+
+    <div id="luxurymodal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="blue-line"></div>
+                <h2 id="modaltitle" style="font-family:'Playfair Display'; color:var(--blue); letter-spacing:3px; font-size:1rem; margin:0;">info</h2>
+                <div class="blue-line"></div>
+            </div>
+            <div class="modal-body">
+                <p id="modalprimary" style="font-weight:600; margin-bottom:15px;"></p>
+                <div id="modaldetails" class="details-box"></div>
+            </div>
+            <button onclick="closemodal()" class="btn-modal-close">oke</button>
+        </div>
+    </div>
+
+    <script>
+        const infojadwal = {
+            1: { id: "senin", nama: "senin malam selasa", lokasi: "paoman", jam: "15:00 - 22:00" },
+            2: { id: "selasa", nama: "selasa malam rabu", lokasi: "bunderan kijang", jam: "15:00 - 22:00" },
+            3: { id: "rabu", nama: "libur", lokasi: "-", jam: "-" },
+            4: { id: "kamis", nama: "kamis malam jumat", lokasi: "karangsong", jam: "15:00 - 22:00" },
+            5: { id: "jumat", nama: "jumat malam sabtu", lokasi: "sindang", jam: "15:00 - 22:00" },
+            6: { id: "sabtu", nama: "sabtu malam minggu", lokasi: "cfn alun-alun", jam: "16:00 - 23:00" },
+            0: { id: "minggu-pagi", nama: "minggu pagi", lokasi: "kulcim", jam: "06:00 - 12:00" },
+            "0-malam": { id: "minggu-malam", nama: "minggu malam senin", lokasi: "sukadedel", jam: "15:00 - 22:00" }
+        };
+
+        let activeid = null;
+
+        function updatestatus() {
+            const now = new Date();
+            const hari = now.getDay();
+            const jam = now.getHours();
+            const des = jam + (now.getMinutes()/60);
+
+            document.querySelectorAll('.badge-status').forEach(el => {
+                el.innerText = "tutup"; el.className = "status-badge offline";
+            });
+
+            activeid = null;
+            if (hari === 0) {
+                if (des >= 6 && des < 12) activeid = "minggu-pagi";
+                else if (des >= 15 && des < 22) activeid = "minggu-malam";
+            } else if (hari === 6) {
+                if (des >= 16 && des < 23) activeid = "sabtu";
+            } else if ([1, 2, 4, 5].includes(hari)) {
+                if (des >= 15 && des < 22) {
+                    const map = { 1: "senin", 2: "selasa", 4: "kamis", 5: "jumat" };
+                    activeid = map[hari];
+                }
+            }
+
+            if (activeid) {
+                const el = document.getElementById("status-" + activeid);
+                if (el) { el.innerText = "● sedang berjualan"; el.className = "status-badge online"; }
+            }
+        }
+
+        function openmodal(title, primary, details) {
+            document.getElementById('modaltitle').innerText = title;
+            document.getElementById('modalprimary').innerText = primary;
+            document.getElementById('modaldetails').innerHTML = details;
+            document.getElementById('luxurymodal').classList.add('active');
+        }
+
+        function closemodal() {
+            document.getElementById('luxurymodal').classList.remove('active');
+            if (activeid) {
+                const targetElement = document.getElementById(activeid);
+                if (targetElement) { targetElement.scrollIntoView({ behavior: 'smooth' }); }
+            }
+        }
+
+        function ceklokasiotomatis() {
+            const now = new Date();
+            const hari = now.getDay();
+            const jam = now.getHours();
+
+            if (activeid) {
+                const data = infojadwal[hari === 0 && jam >= 15 ? "0-malam" : hari];
+                openmodal("berjualan", "kami sedang buka hari ini!", "silahkan klik oke untuk melihat lokasi jualan bagian <b>" + data.nama + "</b>.");
+            }
+            else if (hari === 3) {
+                openmodal("sedang libur", "mohon maaf kami sedang libur", "silahkan berkunjung besok:<br>📅 hari: kamis malam jumat<br>📍 lokasi: karangsong<br>⏰ jam: 15:00 - 22:00 wib");
+            }
+            else if ((hari !== 3 && jam < 15) || (hari === 6 && jam < 16) || (hari === 0 && jam < 6)) {
+                const dataHariIni = infojadwal[hari === 0 && jam < 15 ? 0 : hari];
+                openmodal("belum buka", "sabar ya lur, kami akan segera buka", "📅 hari: " + dataHariIni.nama + "<br>📍 lokasi: " + dataHariIni.lokasi + "<br>⏰ jam: " + dataHariIni.jam + " wib");
+            }
+            else {
+                let bsk = (hari + 1) % 7;
+                if (bsk === 3) bsk = 4;
+                const databesok = infojadwal[bsk];
+                openmodal("sudah tutup", "mohon maaf kami sudah tutup", "silahkan berkunjung besok:<br>📅 hari: " + databesok.nama + "<br>📍 lokasi: " + databesok.lokasi + "<br>⏰ jam: " + databesok.jam + " wib");
+            }
+        }
+
+        updatestatus();
+        setInterval(updatestatus, 60000);
+    </script>
+</body>
+</html>
